@@ -1,59 +1,226 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🛒 Giftos E-commerce
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Complete web platform for small businesses to manage and sell products online
 
-## About Laravel
+[![Laravel](https://img.shields.io/badge/Laravel-10-red?logo=laravel)](https://laravel.com/)
+[![PHP](https://img.shields.io/badge/PHP-8.2-blue?logo=php)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-brightgreen?logo=mysql)](https://www.mysql.com/)
+[![Docker](https://img.shields.io/badge/Docker-24-blue?logo=docker)](https://www.docker.com/)
+[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📖 Description
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**Giftos** is a modern web application that allows small businesses to create an online store with ease.  
+The platform ensures a **secure, easy-to-manage system** for administrators while providing users with a **simple shopping experience**.
 
-## Learning Laravel
+### ✨ Main Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- 🛍️ **User Features**: Registration & login, browse categories/products, add to cart, place orders, view order history  
+- ⚙️ **Admin Features**: Manage categories/products/orders, update order status, dashboard overview  
+- 🔒 Secure login and session management  
+- 📦 Dockerized for easy deployment  
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🚀 Quick Start
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Prerequisites
 
-### Premium Partners
+- Docker Desktop  
+- PHP 8+ (optional if using Docker)  
+- Composer (optional if using Docker)  
+- Node.js (optional for frontend assets)  
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+### Installation
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Clone the repository**
+```bash
+git clone https://github.com/your-username/giftos.git
+cd giftos
+Copy the environment file
 
-## Code of Conduct
+cp .env.example .env
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-## Security Vulnerabilities
+Update .env for Docker
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+DB_CONNECTION=mysql
+DB_HOST=db
+DB_PORT=3306
+DB_DATABASE=edoc
+DB_USERNAME=root
+DB_PASSWORD=root
 
-## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Start Docker containers
+
+docker-compose up -d --build
+
+
+Enter Laravel container
+
+docker exec -it laravel_app bash
+
+
+Install PHP dependencies
+
+composer install
+
+
+Generate application key
+
+php artisan key:generate
+
+
+Set folder permissions
+
+chmod -R 777 storage bootstrap/cache
+
+
+Run migrations
+
+php artisan migrate
+
+🐳 Docker Setup
+
+The project runs three main containers:
+
+web (Nginx) — Serves Laravel application
+
+app (Laravel/PHP) — Executes PHP code
+
+db (MySQL) — Stores application data
+
+Volumes ensure code updates sync instantly.
+
+Website: http://localhost:8080
+
+phpMyAdmin: http://localhost:8081
+
+🗂 Project Structure
+giftos/
+├── app/                       # Laravel application
+├── bootstrap/
+├── config/
+├── database/
+│   └── migrations/            # Database migrations
+├── public/
+├── resources/
+├── routes/
+├── storage/
+├── tests/
+├── docker-compose.yml
+└── .env
+
+🛠 Technology Stack
+Frontend
+
+Laravel Blade templates
+
+Optional: Vue.js/React integration
+
+Backend
+
+Laravel 10 - Framework
+
+PHP 8.2 - Runtime
+
+MySQL 8 - Database
+
+Docker & Docker Compose - Containerization
+
+Composer - Dependency management
+
+🎯 Detailed Features
+🔐 Authentication
+
+User registration and login
+
+Session management
+
+Secure password hashing
+
+🛍️ Users
+
+Browse categories and products
+
+Add products to cart and place orders
+
+View order history
+
+⚙️ Admin
+
+Manage products and categories
+
+Update order status
+
+View dashboard overview
+
+📡 Database
+
+To import an existing database into Docker MySQL container:
+
+docker exec -i laravel_mysql mysql -u root -proot edoc < your_database_dump.sql
+
+🧪 Testing
+
+Run tests inside the Laravel container:
+
+php artisan test
+
+🗺 Roadmap
+✅ Current Version
+
+Complete user & admin features
+
+Dockerized deployment
+
+🔄 Next Version
+
+Email notifications
+
+Advanced reporting dashboard
+
+Payment gateway integration
+
+🤝 Contribution
+
+Contributions are welcome!
+
+Fork the repository
+
+Create a feature branch (git checkout -b feature/AmazingFeature)
+
+Commit changes (git commit -m 'Add AmazingFeature')
+
+Push branch (git push origin feature/AmazingFeature)
+
+Open a Pull Request
+
+📄 License
+
+MIT License - see LICENSE
+
+👨‍💻 Author
+
+Wiem Akrouti
+
+Email: wiemakrouti58@gmail.com
+
+📞 Support
+
+Email: your.email@example.com
+
+Issues: GitHub Issues
+
+<div align="center">
+
+⭐ If you like this project, give it a star! ⭐
+
+Made with ❤️ using Laravel & Docker
+
+</div> ```
